@@ -1,0 +1,25 @@
+{
+  "name": "ai-document-app",
+  "version": "1.0.0",
+  "description": "AI-powered local document import and analysis desktop application",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "keywords": ["electron", "ai", "document", "ocr", "pdf"],
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "adm-zip": "^0.5.16",
+    "electron-store": "^8.1.0",
+    "mammoth": "^1.8.0",
+    "marked": "^15.0.0",
+    "pdf-parse": "^1.1.1",
+    "tesseract.js": "^5.1.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}

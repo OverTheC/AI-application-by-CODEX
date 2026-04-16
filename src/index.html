@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>AI Document App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <h1>AI Document App</h1>
+    <div class="top-bar-actions">
+      <button class="btn btn-secondary btn-sm" id="btn-settings">Settings</button>
+    </div>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="app-layout">
+
+    <!-- Sidebar: Document List -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h2>Documents</h2>
+        <button class="btn btn-primary" id="btn-import">+ Import Documents</button>
+      </div>
+      <div class="doc-list" id="doc-list">
+        <!-- Document items rendered here -->
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <!-- Tab Bar -->
+      <div class="tab-bar">
+        <div class="tab active" data-tab="viewer">Document Viewer</div>
+        <div class="tab" data-tab="chat">AI Chat</div>
+        <div class="tab" data-tab="search">Search</div>
+      </div>
+
+      <!-- Viewer Tab -->
+      <div class="tab-content active" id="tab-viewer">
+        <div class="viewer-panel" id="viewer-panel">
+          <div class="viewer-empty">
+            <div class="viewer-empty-icon">&#128196;</div>
+            <p>Import documents to get started</p>
+            <p style="font-size:13px; color:var(--text-secondary)">
+              Drag &amp; drop files or click "Import Documents"<br>
+              Supports: TXT, MD, CSV, PDF, DOCX, XLSX, PPTX, Images (OCR)
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Chat Tab -->
+      <div class="tab-content" id="tab-chat">
+        <div class="chat-panel">
+          <div class="chat-doc-selector" id="chat-doc-selector">
+            <label>Context:</label>
+            <!-- Document chips rendered here -->
+          </div>
+          <div class="chat-messages" id="chat-messages">
+            <div class="chat-message system">
+              Import documents and ask questions about their content.
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <textarea id="chat-input" placeholder="Ask a question about your documents..." rows="1"></textarea>
+            <button class="btn btn-primary" id="btn-send">Send</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Tab -->
+      <div class="tab-content" id="tab-search">
+        <div class="search-panel">
+          <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search across all documents...">
+          </div>
+          <div class="search-results" id="search-results">
+            <!-- Search results rendered here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drop Zone Overlay -->
+  <div class="drop-zone-overlay hidden" id="drop-zone">
+    <div class="drop-zone-text">Drop files here to import</div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay hidden" id="settings-modal">
+    <div class="modal">
+      <h2>Settings</h2>
+      <label for="api-key-input">Anthropic API Key</label>
+      <input type="password" id="api-key-input" placeholder="sk-ant-...">
+      <p style="font-size:12px; color:var(--text-secondary); margin-bottom:16px;">
+        Your API key is stored locally on your device and is never sent anywhere except to the Anthropic API.
+      </p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="btn-cancel-settings">Cancel</button>
+        <button class="btn btn-primary" style="width:auto" id="btn-save-settings">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
